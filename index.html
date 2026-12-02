@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Tool — merge, reorder, rotate &amp; delete pages in your browser</title>
+  <meta name="description" content="Merge PDFs, reorder, rotate and delete pages, and turn images into a PDF. Everything runs in your browser. Your files never leave your computer." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">📄</span>
+      <span class="brand-name">PDF Tool</span>
+    </div>
+    <h1>Edit your PDF in seconds</h1>
+    <p class="tagline">Merge files, reorder, rotate and delete pages, or turn images into a PDF.</p>
+    <p class="privacy-badge">🔒 Private &amp; free — your files never leave your computer</p>
+  </header>
+
+  <main>
+    <section id="dropzone" class="dropzone">
+      <div class="dropzone-icon">⬆️</div>
+      <p class="dropzone-text">Drag &amp; drop your files here</p>
+      <p class="dropzone-sub">PDF, PNG or JPG</p>
+      <button id="pickBtn" type="button" class="btn btn-primary">Choose files</button>
+      <input id="fileInput" type="file" accept="application/pdf,image/png,image/jpeg" multiple hidden />
+    </section>
+
+    <!-- Shown before any file is loaded; hidden once the user is working. -->
+    <section id="intro" class="intro">
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <h3>Add your files</h3>
+            <p>Drop in one or more PDFs, or images you want as PDF pages.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <h3>Arrange the pages</h3>
+            <p>Drag to reorder, rotate, or delete any page you don't need.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div>
+            <h3>Download</h3>
+            <p>Get one clean PDF back. No sign-up, no upload.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="features-title">What you can do</h2>
+      <ul class="features">
+        <li><span class="feat-icon">🔗</span><div><strong>Merge PDFs</strong><p>Combine several files into one.</p></div></li>
+        <li><span class="feat-icon">↕️</span><div><strong>Reorder pages</strong><p>Drag pages into any order.</p></div></li>
+        <li><span class="feat-icon">⟳</span><div><strong>Rotate pages</strong><p>Fix sideways or upside-down pages.</p></div></li>
+        <li><span class="feat-icon">🗑️</span><div><strong>Delete pages</strong><p>Remove pages you don't want.</p></div></li>
+        <li><span class="feat-icon">🖼️</span><div><strong>Images to PDF</strong><p>Turn PNG and JPG into PDF pages.</p></div></li>
+        <li><span class="feat-icon">📸</span><div><strong>PDF to images</strong><p>Export your pages as PNG or JPG.</p></div></li>
+        <li><span class="feat-icon">🔒</span><div><strong>100% private</strong><p>Nothing is ever uploaded.</p></div></li>
+      </ul>
+    </section>
+
+    <section id="toolbar" class="toolbar" hidden>
+      <span id="pageCount" class="page-count">0 pages</span>
+      <div class="toolbar-actions">
+        <button id="addMoreBtn" type="button" class="btn btn-secondary">Add more</button>
+        <button id="clearBtn" type="button" class="btn btn-secondary">Clear all</button>
+        <label class="format-select">
+          <span class="sr-label">Save as</span>
+          <select id="formatSelect" class="select" aria-label="Output format">
+            <option value="pdf">One PDF</option>
+            <option value="png">PNG images</option>
+            <option value="jpg">JPG images</option>
+          </select>
+        </label>
+        <button id="downloadBtn" type="button" class="btn btn-primary" disabled>⬇ Download PDF</button>
+      </div>
+    </section>
+
+    <p id="hint" class="hint" hidden>
+      Drag a page to reorder. Use the buttons on each page to rotate or delete it.
+    </p>
+
+    <section id="pageList" class="page-list" aria-label="Pages"></section>
+  </main>
+
+  <div id="status" class="status" hidden></div>
+
+  <footer class="site-footer">
+    <p>All processing happens in your browser. Nothing is uploaded or stored on a server.</p>
+  </footer>
+
+  <!-- app.js imports pdf.js (thumbnails) and pdf-lib (output) from CDNs itself. -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
