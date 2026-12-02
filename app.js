@@ -1,14 +1,18 @@
 // PDF Tool - all processing happens in the browser.
-// pdf.js  -> renders page thumbnails so the user can see what they are arranging
-// pdf-lib -> assembles the final PDF from the chosen pages in the chosen order
+// All libraries are served from this site's own /lib folder, so nothing is
+// ever fetched from an outside server. Your files, and your visits, stay private.
+// pdf.js  -> renders page thumbnails and exports pages as images
+// pdf-lib -> assembles the output PDF (loaded as a global via a <script> tag)
+// JSZip   -> packages multiple exported images into one .zip
 
-import * as pdfjsLib from "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs";
-import { PDFDocument, degrees } from "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/+esm";
-import JSZip from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";
+import * as pdfjsLib from "./lib/pdf.min.mjs";
+import JSZip from "./lib/jszip.min.mjs";
+
+// pdf-lib's standalone build attaches itself to window.PDFLib.
+const { PDFDocument, degrees } = window.PDFLib;
 
 // pdf.js needs a worker script to render in the background.
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs";
+pdfjsLib.GlobalWorkerOptions.workerSrc = "./lib/pdf.worker.min.mjs";
 
 // ---- State -----------------------------------------------------------------
 // Each "page" item describes one page to include in the output.

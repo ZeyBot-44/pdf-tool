@@ -290,3 +290,9 @@ main {
   font-size: 0.85rem;
   padding: 2.5rem 1rem;
 }
+.footer-note {
+  max-width: 34rem;
+  margin: 0.4rem auto 0;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}

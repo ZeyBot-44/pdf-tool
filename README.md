@@ -16,9 +16,13 @@ uploaded: all processing happens on your own machine.
 
 The app is a static site (HTML, CSS, JavaScript) with no backend. It uses:
 
-- [pdf.js](https://github.com/mozilla/pdf.js) to render page thumbnails
+- [pdf.js](https://github.com/mozilla/pdf.js) to render page thumbnails and export images
 - [pdf-lib](https://pdf-lib.js.org/) to build the output PDF
 - [JSZip](https://stuk.github.io/jszip/) to package multiple exported images
+
+These libraries are bundled in the `lib/` folder and served from the site
+itself, not from an external CDN, so no third party is contacted when the page
+loads. Nothing about the user or their files leaves their browser.
 
 ## Running locally
 

@@ -92,10 +92,13 @@
   <div id="status" class="status" hidden></div>
 
   <footer class="site-footer">
-    <p>All processing happens in your browser. Nothing is uploaded or stored on a server.</p>
+    <p>All processing happens in your browser. Your files are never uploaded or stored on a server.</p>
   </footer>
 
-  <!-- app.js imports pdf.js (thumbnails) and pdf-lib (output) from CDNs itself. -->
+  <!-- pdf-lib (standalone build) exposes a global `PDFLib`. Loaded locally so
+       nothing is fetched from an outside server. -->
+  <script src="lib/pdf-lib.min.js"></script>
+  <!-- app.js imports pdf.js and JSZip locally too. -->
   <script type="module" src="app.js"></script>
 </body>
 </html>
