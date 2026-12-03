@@ -1,0 +1,9 @@
+{
+  // Tells Cloudflare to serve this project as a static site (no server code).
+  // The whole repo folder is published; index.html is the entry point.
+  "name": "pdf-tool",
+  "compatibility_date": "2024-11-01",
+  "assets": {
+    "directory": "."
+  }
+}
